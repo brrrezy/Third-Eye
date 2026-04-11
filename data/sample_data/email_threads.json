@@ -1,0 +1,130 @@
+[
+  {
+    "thread_id": "email-001",
+    "subject": "RE: Vendor A vs Vendor B — Final Selection",
+    "emails": [
+      {
+        "sender": "Sarah Chen <sarah@company.com>",
+        "recipients": ["procurement@company.com", "mike@company.com", "lisa@company.com"],
+        "subject": "Vendor A vs Vendor B — Final Selection",
+        "body": "Team,\n\nWe need to finalize the monitoring vendor selection by Friday. Summary of evaluations:\n\n- Vendor A (Datadog): $8,200/month, excellent dashboards, 15-second metric granularity, great APM integration\n- Vendor B (New Relic): $5,800/month, good dashboards, 30-second granularity, decent APM\n- Vendor C (Grafana Cloud): $3,200/month, requires more setup, flexible but needs engineering support\n\nPlease share your recommendations.\n\nBest,\nSarah",
+        "timestamp": "2024-02-10T09:00:00"
+      },
+      {
+        "sender": "Mike Rodriguez <mike@company.com>",
+        "recipients": ["sarah@company.com", "procurement@company.com", "lisa@company.com"],
+        "subject": "RE: Vendor A vs Vendor B — Final Selection",
+        "body": "Sarah,\n\nI strongly recommend Vendor A (Datadog). Here's why:\n\n1. 15-second granularity is critical for our SLA monitoring — we've missed incidents with 60-second intervals before\n2. The APM integration with our Python + Node stack is the best I've tested\n3. Custom dashboards would save our on-call team ~5 hours/week\n\nThe $2,400/month premium over New Relic pays for itself if we prevent even one P1 incident per quarter (avg cost: $15K).\n\nGrafana Cloud is tempting on price but we'd need a dedicated person to maintain it. That's more expensive than the Datadog premium.\n\n- Mike",
+        "timestamp": "2024-02-10T11:30:00"
+      },
+      {
+        "sender": "Lisa Park <lisa@company.com>",
+        "recipients": ["sarah@company.com", "mike@company.com", "procurement@company.com"],
+        "subject": "RE: Vendor A vs Vendor B — Final Selection",
+        "body": "I agree with Mike on Datadog. Additional point: their enterprise contract offers 15% discount for annual commitment, bringing it down to ~$6,970/month.\n\nAlso, three of our enterprise customers have asked about infrastructure monitoring transparency during security reviews. Datadog's compliance reports are the most comprehensive.\n\nMy vote: Vendor A (Datadog) with annual contract.\n\n- Lisa",
+        "timestamp": "2024-02-10T14:15:00"
+      },
+      {
+        "sender": "Sarah Chen <sarah@company.com>",
+        "recipients": ["procurement@company.com", "mike@company.com", "lisa@company.com", "all-engineering@company.com"],
+        "subject": "RE: Vendor A vs Vendor B — DECISION",
+        "body": "Team,\n\nDECISION: We're going with Vendor A (Datadog) on an annual enterprise contract.\n\nKey reasons:\n1. 15-second metric granularity prevents missed incidents\n2. APM integration saves 5 hrs/week for on-call team\n3. Annual contract brings cost to $6,970/month\n4. Compliance reports support enterprise sales\n\nRejected: New Relic (insufficient granularity), Grafana Cloud (hidden ops cost exceeds savings)\n\n@Procurement please initiate the annual contract. @Mike please plan the migration from our current setup.\n\nBest,\nSarah",
+        "timestamp": "2024-02-11T10:00:00"
+      }
+    ]
+  },
+  {
+    "thread_id": "email-002",
+    "subject": "RE: Customer Data Retention Policy Update",
+    "emails": [
+      {
+        "sender": "Lisa Park <lisa@company.com>",
+        "recipients": ["legal@company.com", "sarah@company.com", "priya@company.com"],
+        "subject": "Customer Data Retention Policy Update",
+        "body": "Team,\n\nWith our EU expansion planned for Q3, we need to update our data retention policy. Current policy: retain all customer data indefinitely. This won't fly under GDPR.\n\nProposal:\n- Active account data: retain while account is active\n- Deleted account data: purge within 30 days\n- Analytics data: anonymize after 90 days, keep aggregates\n- Audit logs: retain for 7 years (regulatory requirement)\n\nThoughts?\n\nLisa",
+        "timestamp": "2024-02-15T09:00:00"
+      },
+      {
+        "sender": "Priya Sharma <priya@company.com>",
+        "recipients": ["lisa@company.com", "legal@company.com", "sarah@company.com"],
+        "subject": "RE: Customer Data Retention Policy Update",
+        "body": "Lisa,\n\nThe 30-day purge window is aggressive but achievable. Technical considerations:\n\n1. We need to implement cascading deletes across 12 microservices — currently data is scattered\n2. Analytics anonymization requires a new pipeline (estimate: 2 weeks to build)\n3. Backup retention complicates things — our backups are full snapshots, not per-customer\n\nI'd recommend 90 days for deleted account purge (gives us engineering buffer) and building a dedicated data lifecycle service.\n\n- Priya",
+        "timestamp": "2024-02-15T13:00:00"
+      },
+      {
+        "sender": "Sarah Chen <sarah@company.com>",
+        "recipients": ["lisa@company.com", "priya@company.com", "legal@company.com"],
+        "subject": "RE: Customer Data Retention Policy Update — DECISION",
+        "body": "DECISION on data retention:\n\n- Active accounts: retain while active (no change)\n- Deleted accounts: 90-day purge window (Priya's recommendation, gives engineering safety margin)\n- Analytics: anonymize at 90 days, keep aggregates indefinitely\n- Audit logs: 7-year retention\n- Backups: implement per-customer data isolation in backups by Q3 (prerequisite for EU launch)\n\nRationale: 90 days balances GDPR compliance with engineering reality. The dedicated data lifecycle service Priya suggested is approved — make it a Q2 initiative.\n\n- Sarah",
+        "timestamp": "2024-02-16T10:00:00"
+      }
+    ]
+  },
+  {
+    "thread_id": "email-003",
+    "subject": "RE: Onboarding Flow Redesign — A/B Test Results",
+    "emails": [
+      {
+        "sender": "Tom Bradley <tom@company.com>",
+        "recipients": ["alice@company.com", "carol@company.com", "product-team@company.com"],
+        "subject": "Onboarding Flow Redesign — A/B Test Results",
+        "body": "Team,\n\nA/B test results are in for the new onboarding flow (ran for 3 weeks, 4,200 users per cohort):\n\nControl (current flow):\n- Completion rate: 58%\n- Time to first value: 12 minutes\n- Day 7 retention: 34%\n\nVariant A (guided wizard):\n- Completion rate: 71% (+22% improvement)\n- Time to first value: 8 minutes (-33%)\n- Day 7 retention: 41% (+21%)\n\nVariant B (interactive tutorial):\n- Completion rate: 76% (+31% improvement)\n- Time to first value: 6 minutes (-50%)\n- Day 7 retention: 45% (+32%)\n\nVariant B wins across all metrics. Statistical significance: p<0.01 for all.\n\n- Tom",
+        "timestamp": "2024-02-20T09:00:00"
+      },
+      {
+        "sender": "Alice Wang <alice@company.com>",
+        "recipients": ["tom@company.com", "carol@company.com", "product-team@company.com"],
+        "subject": "RE: Onboarding Flow Redesign — DECISION",
+        "body": "These are incredible results. DECISION: Ship Variant B (interactive tutorial) to 100% of new users starting March 1.\n\nRationale: 32% improvement in Day 7 retention is massive. At our current signup volume (8K/month), this translates to ~1,400 additional retained users per month. At $15 ARPU, that's $21K/month incremental revenue.\n\nNext steps:\n1. @Carol finalize the production-ready designs by Feb 25\n2. @Tom set up tracking for the full rollout\n3. Plan V2 improvements based on the user feedback collected during the test\n\nGreat work everyone.\n\n- Alice",
+        "timestamp": "2024-02-20T14:00:00"
+      }
+    ]
+  },
+  {
+    "thread_id": "email-004",
+    "subject": "RE: Incident Post-Mortem — Feb 18 Outage",
+    "emails": [
+      {
+        "sender": "Mike Rodriguez <mike@company.com>",
+        "recipients": ["engineering@company.com", "sarah@company.com"],
+        "subject": "Incident Post-Mortem — Feb 18 Outage",
+        "body": "Post-Mortem: February 18 Production Outage\n\nDuration: 2 hours 15 minutes (14:30 - 16:45 UTC)\nImpact: 100% of API traffic returned 503 errors\nRoot Cause: Database connection pool exhaustion caused by a leaked connection in the new billing service\n\nTimeline:\n- 14:30: Alerts fire for elevated 5xx rates\n- 14:45: On-call identifies database connection saturation\n- 15:00: Attempted restart of billing service — no improvement\n- 15:30: Root cause identified — connection leak in new billing batch job\n- 16:00: Hotfix deployed to terminate leaked connections\n- 16:45: Full recovery confirmed\n\nContributing factors:\n1. No connection pool monitoring alerts\n2. Billing batch job wasn't load-tested\n3. No circuit breaker between billing service and shared DB\n\nProposed fixes attached.\n\n- Mike",
+        "timestamp": "2024-02-19T10:00:00"
+      },
+      {
+        "sender": "Sarah Chen <sarah@company.com>",
+        "recipients": ["engineering@company.com", "mike@company.com"],
+        "subject": "RE: Incident Post-Mortem — ACTIONS DECIDED",
+        "body": "Thanks Mike. This is exactly the quality of post-mortem we need.\n\nDECISIONS from this post-mortem:\n\n1. DECIDED: Implement connection pool monitoring with alerts at 70% and 90% thresholds — @David, due by Feb 28\n2. DECIDED: All new services must pass load testing before production deployment — adding to our Definition of Done\n3. DECIDED: Implement circuit breaker pattern (using resilience4j) between all services and shared databases — @James, due by March 15\n4. DECIDED: Create a shared database connection pool library to prevent per-service misconfigurations — @Priya, due by March 30\n\nBlameless culture is key here. The real failure was our process, not the individual code change. Let's fix the system.\n\n- Sarah",
+        "timestamp": "2024-02-19T16:00:00"
+      }
+    ]
+  },
+  {
+    "thread_id": "email-005",
+    "subject": "RE: Budget Reallocation — Engineering vs Marketing Q2",
+    "emails": [
+      {
+        "sender": "Lisa Park <lisa@company.com>",
+        "recipients": ["sarah@company.com", "alice@company.com", "cfo@company.com"],
+        "subject": "Budget Reallocation — Engineering vs Marketing Q2",
+        "body": "Q2 budget discussion:\n\nCurrent allocation:\n- Engineering: $1.2M (salaries + infra + tools)\n- Marketing: $400K\n- Sales: $600K\n\nProposal: Shift $150K from Marketing to Engineering for the EU expansion infrastructure costs and new hires.\n\nMarketing impact: Would need to cut the Q2 conference sponsorships ($80K) and reduce paid ads budget ($70K).\n\nAlternative: Raise a bridge round to cover the gap without cutting marketing.\n\n- Lisa",
+        "timestamp": "2024-02-22T09:00:00"
+      },
+      {
+        "sender": "Alice Wang <alice@company.com>",
+        "recipients": ["lisa@company.com", "sarah@company.com", "cfo@company.com"],
+        "subject": "RE: Budget Reallocation — Engineering vs Marketing Q2",
+        "body": "Cutting conference sponsorships would hurt our brand visibility at a critical time. Can we cut the $80K from conferences but keep the $70K in paid ads? That gives Engineering an extra $80K, which combined with the $45K savings from the annual Datadog contract should cover most of the gap.\n\n- Alice",
+        "timestamp": "2024-02-22T14:00:00"
+      },
+      {
+        "sender": "Sarah Chen <sarah@company.com>",
+        "recipients": ["lisa@company.com", "alice@company.com", "cfo@company.com"],
+        "subject": "RE: Budget Reallocation — DECISION",
+        "body": "DECISION: Reallocate $80K from conference sponsorships to Engineering. Keep paid ads intact.\n\nRationale:\n- Conference ROI last year was 0.3x (we measured). Paid ads ROI was 2.1x.\n- The Datadog annual contract saves $14,760/year, offset some engineering costs\n- EU infrastructure is non-negotiable for Q3 launch\n- We'll revisit conference strategy in Q3 with better ROI tracking\n\nNOT doing the bridge round — our runway is 18 months and I don't want to dilute at current valuation.\n\n- Sarah",
+        "timestamp": "2024-02-23T10:00:00"
+      }
+    ]
+  }
+]

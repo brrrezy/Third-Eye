@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Third Eye Engine</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <a href="/" class="logo">
+          <div class="logo-icon">◉</div>
+          <span class="logo-text">Third Eye</span>
+        </a>
+        <div class="tagline">Organizational Memory Engine<br>
+          Made with ❤ by Quirks</div>
+      </header>
+
+      <nav>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a class="nav-link active" data-page="dashboard">
+              <span class="nav-icon">⊞</span>
+              <span class="nav-label">Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-page="ask">
+              <span class="nav-icon">◈</span>
+              <span class="nav-label">Ask Assistant</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-page="documents">
+              <span class="nav-icon">🗄️</span>
+              <span class="nav-label">Database (Library)</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-page="decisions">
+              <span class="nav-icon">⦿</span>
+              <span class="nav-label">Decisions</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-page="graph">
+              <span class="nav-icon">◌</span>
+              <span class="nav-label">Knowledge Graph</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-page="upload">
+              <span class="nav-icon">⧉</span>
+              <span class="nav-label">Upload</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="status-bar" id="status-bar">
+        <span class="status-dot"></span>
+        <span>Engine Ready</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard Page -->
+      <section class="page active" id="page-dashboard">
+        <header class="page-header">
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-description">Organizational memory overview and quick actions</p>
+        </header>
+
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <div class="stat-value" id="stat-decisions">0</div>
+            <div class="stat-label">Decisions</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-value" id="stat-documents">0</div>
+            <div class="stat-label">Database Files</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-value" id="stat-nodes">0</div>
+            <div class="stat-label">Graph Nodes</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-value" id="stat-vectors">0</div>
+            <div class="stat-label">Vectors</div>
+          </div>
+        </div>
+
+        <div class="card" style="text-align: center; padding: 56px 40px;">
+          <button class="btn btn-primary btn-large" id="btn-init" onclick="app.initialize()">
+            Initialize Engine
+          </button>
+          <p class="text-muted mt-4"
+            style="font-size: 0.8125rem; max-width: 420px; margin-left: auto; margin-right: auto;">
+            Load sample Slack, Email & Meeting data to extract AI-powered decisions and build your knowledge graph
+          </p>
+        </div>
+
+        <div class="mt-6">
+          <h4
+            style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 14px; font-weight: 600;">
+            Quick Questions
+          </h4>
+          <div class="chips">
+            <button class="chip" onclick="app.askQuick('Why did we choose AWS?')">☁️ AWS Decision</button>
+            <button class="chip" onclick="app.askQuick('What was decided about the database migration?')">🗄️ Database
+              Migration</button>
+            <button class="chip" onclick="app.askQuick('Who made the Kubernetes decision?')">☸️ Kubernetes
+              Owners</button>
+            <button class="chip" onclick="app.askQuick('What is our hiring strategy?')">👥 Hiring Strategy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ask Assistant Page -->
+      <section class="page" id="page-ask">
+        <header class="page-header">
+          <h1 class="page-title">Ask the Engine</h1>
+          <p class="page-description">Query your organizational memory in natural language</p>
+        </header>
+
+        <div class="query-box">
+          <textarea class="query-input" id="query-input" rows="2"
+            placeholder="Ask anything about your organization's decisions, discussions, and reasoning..."></textarea>
+          <button class="btn btn-primary" id="btn-ask" onclick="app.submitQuery()">
+            <span>Ask</span>
+            <span style="font-size: 1.1em;">→</span>
+          </button>
+        </div>
+
+        <div class="chips mb-4">
+          <button class="chip" onclick="app.setQuery('Why did we choose Datadog?')">📊 Datadog vs New Relic</button>
+          <button class="chip" onclick="app.setQuery('What was decided about scaling?')">📈 Scaling Strategy</button>
+          <button class="chip" onclick="app.setQuery('Explain the Auth0 decision')">🔐 Auth0 Decision</button>
+        </div>
+
+        <div id="query-loading" class="loading hidden">
+          <div class="spinner"></div>
+          <p>Searching memory & synthesizing answer...</p>
+        </div>
+
+        <div id="query-result" class="hidden"></div>
+      </section>
+
+      <!-- Database Page -->
+      <section class="page" id="page-documents">
+        <header class="page-header">
+          <h1 class="page-title">Database</h1>
+          <p class="page-description">All ingested source files and documents</p>
+        </header>
+
+        <div class="chips mb-4">
+          <button class="chip filter-chip active" data-filter="all" onclick="app.filterDocuments('all')">All</button>
+          <button class="chip filter-chip" data-filter="pdf" onclick="app.filterDocuments('pdf')">PDFs</button>
+          <button class="chip filter-chip" data-filter="audio" onclick="app.filterDocuments('audio')">Audio Transcripts</button>
+          <button class="chip filter-chip" data-filter="meeting" onclick="app.filterDocuments('meeting')">Meetings</button>
+          <button class="chip filter-chip" data-filter="slack" onclick="app.filterDocuments('slack')">Slack/Teams</button>
+        </div>
+
+        <div class="document-list" id="document-list">
+          <div class="empty-state">
+            <span class="empty-icon">📄</span>
+            <p class="empty-text">No files yet. Initialize the engine or upload files.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Decisions Page -->
+      <section class="page" id="page-decisions">
+        <header class="page-header">
+          <h1 class="page-title">Decision Registry</h1>
+          <p class="page-description">AI-extracted organizational decisions with reasoning and context</p>
+        </header>
+
+        <input type="text" class="input search-input" id="decision-search" placeholder="🔍 Search decisions..."
+          oninput="app.filterDecisions()">
+
+        <div class="decision-grid" id="decision-grid">
+          <div class="empty-state">
+            <span class="empty-icon">⦿</span>
+            <p class="empty-text">No decisions extracted yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Knowledge Graph Page -->
+      <section class="page" id="page-graph">
+        <header class="page-header">
+          <h1 class="page-title">Knowledge Graph</h1>
+          <p class="page-description">Visualize relationships between decisions, people, and alternatives</p>
+        </header>
+
+        <div class="graph-container">
+          <div class="graph-header">
+            <div class="graph-toggles">
+              <button class="graph-toggle active" data-group="Decision"
+                onclick="app.toggleGraphGroup(this)">Decisions</button>
+              <button class="graph-toggle active" data-group="Person"
+                onclick="app.toggleGraphGroup(this)">People</button>
+              <button class="graph-toggle active" data-group="Alternative"
+                onclick="app.toggleGraphGroup(this)">Alternatives</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span class="graph-help">Click a node to explore connections</span>
+              <button class="btn btn-ghost" onclick="app.loadGraph()" style="font-size: 0.75rem; padding: 6px 12px;">⟳
+                Refresh</button>
+            </div>
+          </div>
+          <div class="graph-canvas" id="graph-canvas">
+            <div class="empty-state">
+              <span class="empty-icon">◌</span>
+              <p class="empty-text">Initialize the engine to view the knowledge graph.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="graph-legend">
+          <span><span class="legend-dot" style="background: var(--accent);"></span>Decision</span>
+          <span><span class="legend-dot" style="background: var(--success);"></span>Person</span>
+          <span><span class="legend-dot" style="background: var(--danger);"></span>Alternative</span>
+        </div>
+      </section>
+
+      <!-- Upload Page -->
+      <section class="page" id="page-upload">
+        <header class="page-header">
+          <h1 class="page-title">Upload to Database</h1>
+          <p class="page-description">Upload files or transcribe audio to extract decisions and index into memory</p>
+        </header>
+
+        <div class="upload-grid" style="margin-bottom: 24px;">
+          <!-- TEXT UPLOAD BLOCK (LEFT) -->
+          <div class="card upload-form">
+            <h3 style="margin-bottom: 16px; font-size: 1.1rem;">📄 Text & Documents</h3>
+            <div class="form-group">
+              <label class="form-label">Document Title</label>
+              <input type="text" class="input" id="upload-title" placeholder="Auto-detected from filename">
+            </div>
+
+            <div class="dropzone" id="dropzone">
+              <div class="dropzone-icon">⧉</div>
+              <p class="dropzone-text">Drag & drop file or <span class="dropzone-highlight">browse</span></p>
+              <p class="dropzone-hint">PDF, DOCX, PPTX, XLSX, TXT, MD, JSON, CSV, SRT, VTT</p>
+              <input type="file" id="file-input"
+                accept=".txt,.md,.json,.csv,.pdf,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.log,.srt,.vtt" hidden>
+            </div>
+
+            <div class="file-tag" id="file-tag"></div>
+
+            <div class="form-group mt-4">
+              <label class="form-label">Or Paste Text</label>
+              <textarea class="textarea" id="paste-text" rows="5"
+                placeholder="Paste meeting notes, emails, or other text content..."></textarea>
+            </div>
+
+            <button class="btn btn-primary" id="btn-process" onclick="app.processUpload()" style="margin-top: auto;">
+              <span>⚡ Process & Extract</span>
+            </button>
+          </div>
+
+          <!-- AUDIO TRANSCRIPTION BLOCK (RIGHT) -->
+          <div class="card upload-form">
+            <h3 style="margin-bottom: 16px; font-size: 1.1rem;">🎙️ Meeting Audio Transcription</h3>
+            <div class="form-group">
+              <label class="form-label">Meeting Title</label>
+              <input type="text" class="input" id="audio-title" placeholder="e.g. Q3 Roadmap Planning">
+            </div>
+
+            <div class="dropzone" id="audio-dropzone">
+              <div class="dropzone-icon">🎵</div>
+              <p class="dropzone-text">Drag & drop audio or <span class="dropzone-highlight">browse</span></p>
+              <p class="dropzone-hint">Supported: MP3, WAV, M4A</p>
+              <input type="file" id="audio-input" accept=".mp3,.wav,.m4a" hidden>
+            </div>
+
+            <div class="file-tag" id="audio-tag"></div>
+
+            <button class="btn btn-ghost" id="btn-transcribe" onclick="app.doTranscribe()" style="width: 100%; margin-bottom: 16px; margin-top: 16px; border: 1px solid var(--border-color);">
+              🎙️ Transcribe Audio
+            </button>
+
+            <div class="form-group" style="flex-grow: 1; display: flex; flex-direction: column;">
+              <label class="form-label">Transcription Preview</label>
+              <textarea class="textarea" id="audio-text" style="flex-grow: 1;" placeholder="Transcribed text will appear here allowing you to review before extraction..."></textarea>
+            </div>
+
+            <button class="btn btn-primary" id="btn-audio-extract" onclick="app.doAudioExtract()">
+              <span>⚡ Upload & Extract Decisions</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- GMAIL SYNC BLOCK -->
+        <div class="card upload-form" style="margin-bottom: 24px; padding: 24px;">
+          <h3 style="margin-bottom: 16px; font-size: 1.1rem;">📧 Gmail Integration</h3>
+          <p class="text-secondary" style="font-size: 0.875rem; margin-bottom: 16px; line-height: 1.5;">
+            Automatically fetch your recent workspace emails using IMAP. This ingests emails, scheduled meetings, and document links. 
+            Ensure <b>GMAIL_USER</b> and <b>GMAIL_APP_PASSWORD</b> are configured in your <code>.env</code> file.
+          </p>
+          <button class="btn btn-primary" id="btn-sync-gmail" onclick="app.syncGmail()" style="width: auto;">
+            <span>🔄 Fetch Recent Emails</span>
+          </button>
+        </div>
+
+        <!-- RESULTS BLOCK -->
+        <div class="card results-panel" id="upload-results">
+          <h3 class="results-title">Extraction Results</h3>
+          <p class="text-secondary" style="font-size: 0.875rem; line-height: 1.6;">
+            Upload a file, paste text, or transcribe an audio meeting to extract decisions and index into organizational memory.
+            The AI will instantly identify key decisions, rationale, stakeholders, and alternatives.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal">
+      <h3 class="modal-title">Delete Document</h3>
+      <p class="modal-text">Enter the deletion password to remove this document permanently.</p>
+      <input type="password" class="input" id="delete-password" placeholder="Password"
+        style="margin-bottom: 16px; width: 100%;">
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="app.closeDeleteModal()">Cancel</button>
+        <button class="btn btn-danger" onclick="app.confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/static/js/app.js?v=4"></script>
+</body>
+
+</html>

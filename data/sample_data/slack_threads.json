@@ -1,0 +1,127 @@
+[
+  {
+    "thread_id": "slack-001",
+    "channel": "engineering-decisions",
+    "topic": "Vendor Selection for Cloud Infrastructure",
+    "messages": [
+      {"ts": "1710000000.001", "user": "Sarah Chen", "text": "Team, we need to finalize our cloud vendor. We've been evaluating AWS, GCP, and Azure for the past month."},
+      {"ts": "1710000060.002", "user": "Mike Rodriguez", "text": "I've run the benchmarks. AWS gives us the best latency for our US-East workloads (avg 12ms vs 18ms GCP, 22ms Azure). But GCP's BigQuery pricing is 40% cheaper for our analytics pipeline."},
+      {"ts": "1710000120.003", "user": "Priya Sharma", "text": "From a security standpoint, all three meet our SOC2 requirements. But AWS has the most mature IAM policies and we already have our compliance docs set up there."},
+      {"ts": "1710000180.004", "user": "Sarah Chen", "text": "Cost comparison: AWS estimated $45K/month, GCP $38K/month, Azure $52K/month for our projected workload."},
+      {"ts": "1710000240.005", "user": "David Kim", "text": "I vote AWS. Migration cost from our current setup would be minimal since we're already on EC2 for staging. Moving to GCP would require rewriting our Terraform configs — that's 2+ weeks of DevOps work."},
+      {"ts": "1710000300.006", "user": "Sarah Chen", "text": "DECISION: We're going with AWS as primary cloud vendor. Rationale: lowest migration cost, best latency for our core workloads, existing compliance setup. We'll use GCP BigQuery as a secondary service specifically for analytics to save on those costs. @Mike please document the architecture by Friday."},
+      {"ts": "1710000360.007", "user": "Mike Rodriguez", "text": "Got it. I'll also set up the cross-cloud networking between AWS and GCP BigQuery. Estimate 3 days for full setup."}
+    ]
+  },
+  {
+    "thread_id": "slack-002",
+    "channel": "product-strategy",
+    "topic": "Q2 Feature Prioritization",
+    "messages": [
+      {"ts": "1710100000.001", "user": "Alice Wang", "text": "Q2 planning: we have capacity for 2 major features. Candidates: (1) Real-time collaboration, (2) Advanced analytics dashboard, (3) Mobile app v2, (4) API marketplace."},
+      {"ts": "1710100060.002", "user": "Tom Bradley", "text": "Customer survey results: 67% requested real-time collab, 45% want better analytics, 38% mobile improvements, 22% API marketplace."},
+      {"ts": "1710100120.003", "user": "Lisa Park", "text": "Revenue impact analysis: Analytics dashboard could unlock enterprise tier ($50K+ deals). Real-time collab is table stakes — we're losing deals to competitors who have it."},
+      {"ts": "1710100180.004", "user": "James Foster", "text": "Engineering perspective: Real-time collab needs WebSocket infrastructure we don't have yet — 6-week build minimum. Analytics dashboard leverages existing data pipeline — 4 weeks."},
+      {"ts": "1710100240.005", "user": "Alice Wang", "text": "DECISION: Q2 priorities are (1) Real-time collaboration and (2) Analytics dashboard. Dropping mobile v2 and API marketplace to Q3. Real-time collab is critical — we've lost 3 enterprise deals this quarter specifically because of it. Analytics enables our enterprise pricing tier."},
+      {"ts": "1710100300.006", "user": "Tom Bradley", "text": "Agreed. I'll update the roadmap and notify the sales team about the timeline."}
+    ]
+  },
+  {
+    "thread_id": "slack-003",
+    "channel": "engineering",
+    "topic": "Database Migration Strategy",
+    "messages": [
+      {"ts": "1710200000.001", "user": "Mike Rodriguez", "text": "Our MongoDB cluster is hitting limits. Write latency is up to 200ms during peak hours. We need to decide: scale MongoDB horizontally, or migrate to PostgreSQL."},
+      {"ts": "1710200060.002", "user": "Priya Sharma", "text": "I've been researching this. PostgreSQL with Citus extension handles our write patterns better and costs 30% less at scale. But migration is risky — estimated 3 months."},
+      {"ts": "1710200120.003", "user": "David Kim", "text": "We could also try MongoDB Atlas dedicated tier. That's a quick fix — maybe 2 days of work. But long-term costs are 2x what PostgreSQL would be."},
+      {"ts": "1710200180.004", "user": "Sarah Chen", "text": "What about our analytics queries? The data team has been complaining about MongoDB aggregation performance for months."},
+      {"ts": "1710200240.005", "user": "Mike Rodriguez", "text": "That's the killer argument for PostgreSQL honestly. Complex JOINs and window functions just work in Postgres. We're writing hacky MapReduce jobs to do what would be a simple SQL query."},
+      {"ts": "1710200300.006", "user": "Mike Rodriguez", "text": "DECISION: We'll migrate to PostgreSQL with Citus for horizontal scaling. Phased approach: (1) New features write to both DBs for 4 weeks, (2) Migrate read traffic gradually, (3) Decommission MongoDB. This limits blast radius. @Priya owns the migration plan."},
+      {"ts": "1710200360.007", "user": "Priya Sharma", "text": "On it. I'll have the migration RFC ready by next Monday. Key risk: our real-time notification system is tightly coupled to MongoDB change streams — need to figure out the Postgres equivalent."}
+    ]
+  },
+  {
+    "thread_id": "slack-004",
+    "channel": "hiring",
+    "topic": "Engineering Team Expansion",
+    "messages": [
+      {"ts": "1710300000.001", "user": "Sarah Chen", "text": "Budget approved for 4 new engineers. We need to decide: hire 4 mid-level, or 2 senior + 1 mid-level + 1 junior?"},
+      {"ts": "1710300060.002", "user": "James Foster", "text": "Our bottleneck is architecture decisions, not code velocity. I'd strongly advocate for senior-heavy. Two good senior engineers would unblock our platform team."},
+      {"ts": "1710300120.003", "user": "Lisa Park", "text": "Counter-point: senior engineers in this market are $180-220K. Four mid-levels at $120-140K gives us more hands and fits better in the $550K total budget."},
+      {"ts": "1710300180.004", "user": "Mike Rodriguez", "text": "I've managed both compositions. Senior engineers mentor the existing team and raise everyone's output. The multiplier effect is real — a great senior can make 3 mid-levels 50% more productive."},
+      {"ts": "1710300240.005", "user": "Sarah Chen", "text": "DECISION: Hire 2 senior engineers + 1 mid-level + 1 junior. Seniors will lead the platform and data teams respectively. The junior hire is for our internship-to-hire pipeline — it's important for long-term culture. Budget allocation: $200K + $190K + $130K + $75K = $595K (I'll get the extra $45K approved)."}
+    ]
+  },
+  {
+    "thread_id": "slack-005",
+    "channel": "security",
+    "topic": "Authentication System Overhaul",
+    "messages": [
+      {"ts": "1710400000.001", "user": "Priya Sharma", "text": "Security audit results are in. Our session management has 3 critical vulnerabilities. We need to overhaul auth. Options: (A) Patch existing JWT implementation, (B) Migrate to Auth0, (C) Build on top of Keycloak."},
+      {"ts": "1710400060.002", "user": "David Kim", "text": "Auth0 pricing for our user count: $3,500/month. Keycloak is open-source but needs dedicated ops support. Patching seems cheapest but doesn't solve the fundamental architecture issues."},
+      {"ts": "1710400120.003", "user": "Mike Rodriguez", "text": "I've used Auth0 at my last company. The developer experience is excellent and SSO/MFA comes out of the box. For enterprise customers requiring SAML, this saves us months."},
+      {"ts": "1710400180.004", "user": "Priya Sharma", "text": "DECISION: Migrate to Auth0. Yes it costs $3,500/month but building equivalent security infrastructure in-house would cost us 2 senior engineer-months ($60K+). Plus we need SAML for the Acme Corp deal ($200K ARR). ROI is clear. @David start the integration next sprint."},
+      {"ts": "1710400240.005", "user": "David Kim", "text": "Will do. I'll set up the Auth0 tenant and start with the user migration strategy. Estimate: 3 weeks for full cutover."}
+    ]
+  },
+  {
+    "thread_id": "slack-006",
+    "channel": "product-strategy",
+    "topic": "Pricing Model Change",
+    "messages": [
+      {"ts": "1710500000.001", "user": "Alice Wang", "text": "We need to revisit our pricing. Per-seat model is causing friction — large teams negotiate hard and our ARPU has dropped 15% this quarter."},
+      {"ts": "1710500060.002", "user": "Tom Bradley", "text": "Competitors are moving to usage-based: Datadog, Snowflake, Twilio all grew faster after switching. Our usage data shows 20% of users generate 80% of the compute load."},
+      {"ts": "1710500120.003", "user": "Lisa Park", "text": "Risk: usage-based can scare customers who can't predict costs. We saw this when Heroku switched — customer complaints went through the roof."},
+      {"ts": "1710500180.004", "user": "Alice Wang", "text": "DECISION: Hybrid pricing model. Base platform fee per team ($99-499/month by tier) + usage charges for compute/API calls above tier limits. This gives predictability but still captures value from heavy users. We're NOT doing pure usage-based because Lisa's point about predictability is critical for our mid-market customers."},
+      {"ts": "1710500240.005", "user": "Tom Bradley", "text": "Smart approach. I'll model the revenue impact against our current customer base and present projections next week."}
+    ]
+  },
+  {
+    "thread_id": "slack-007",
+    "channel": "engineering",
+    "topic": "CI/CD Pipeline Redesign",
+    "messages": [
+      {"ts": "1710600000.001", "user": "David Kim", "text": "Our CI/CD is broken. Average deploy time is 45 minutes, and we had 3 failed deploys last week that caused downtime. Current stack: Jenkins on a single EC2 instance."},
+      {"ts": "1710600060.002", "user": "James Foster", "text": "Options: (1) Fix Jenkins with more workers, (2) Migrate to GitHub Actions, (3) Move to ArgoCD with GitOps. I've prototyped all three."},
+      {"ts": "1710600120.003", "user": "David Kim", "text": "GitHub Actions benchmarks: deploy time drops to 8 minutes. Cost: ~$2K/month for our runner usage. Built-in GitHub integration means no webhook maintenance."},
+      {"ts": "1710600180.004", "user": "James Foster", "text": "ArgoCD is better for GitOps but requires K8s knowledge the team doesn't have yet. Since we're migrating to Kubernetes anyway (per Sarah's decision last month), this would be a good long-term play."},
+      {"ts": "1710600240.005", "user": "David Kim", "text": "DECISION: GitHub Actions for CI (testing, builds) + ArgoCD for CD (deployments to K8s). Best of both worlds. GitHub Actions handles the fast feedback loop, ArgoCD handles the GitOps deployment pattern we want for Kubernetes. @James draft the migration plan, start with non-critical services."}
+    ]
+  },
+  {
+    "thread_id": "slack-008",
+    "channel": "data-team",
+    "topic": "ML Model Serving Infrastructure",
+    "messages": [
+      {"ts": "1710700000.001", "user": "Priya Sharma", "text": "Our recommendation model is growing. Current: 2GB model loaded in each API server instance. This wastes memory and makes deployments slow. We need dedicated model serving."},
+      {"ts": "1710700060.002", "user": "David Kim", "text": "Options evaluated: (A) TensorFlow Serving, (B) Triton Inference Server, (C) Custom FastAPI + ONNX Runtime, (D) SageMaker endpoints."},
+      {"ts": "1710700120.003", "user": "Mike Rodriguez", "text": "SageMaker is tempting but vendor lock-in with AWS. We just decided on multi-cloud with GCP BigQuery — I don't want to go deeper into AWS-specific services."},
+      {"ts": "1710700180.004", "user": "Priya Sharma", "text": "Triton supports multiple model formats (PyTorch, ONNX, TF) and has dynamic batching. Benchmarks show 3x throughput improvement over our current setup."},
+      {"ts": "1710700240.005", "user": "David Kim", "text": "DECISION: Go with Triton Inference Server. Reasons: (1) Multi-framework support future-proofs us, (2) 3x throughput gain, (3) No vendor lock-in since it runs on any K8s cluster, (4) NVIDIA has excellent docs and community support. @Priya set up a staging deployment first."}
+    ]
+  },
+  {
+    "thread_id": "slack-009",
+    "channel": "product-strategy",
+    "topic": "International Expansion",
+    "messages": [
+      {"ts": "1710800000.001", "user": "Alice Wang", "text": "Board wants us to expand internationally. Options: EU first (GDPR compliant), APAC first (bigger market), or both simultaneously."},
+      {"ts": "1710800060.002", "user": "Tom Bradley", "text": "Our pipeline data: 40% of inbound leads are EU, 25% APAC, rest US/Canada. EU seems to have organic demand."},
+      {"ts": "1710800120.003", "user": "Lisa Park", "text": "GDPR compliance for EU launch: our legal estimate is 6 weeks of engineering + $50K in legal review. APAC has fewer regulations but we'd need local payment processors."},
+      {"ts": "1710800180.004", "user": "Priya Sharma", "text": "Data residency for EU means we need an EU region deployment. We just chose AWS — they have eu-west-1 which is perfect."},
+      {"ts": "1710800240.005", "user": "Alice Wang", "text": "DECISION: EU first, targeting Q3 launch. Rationale: higher organic demand (40% of leads), we can leverage AWS eu-west-1, and GDPR compliance actually becomes a competitive advantage for enterprise sales globally. APAC in Q4. @Lisa coordinate legal review, @Priya start the EU infrastructure setup."}
+    ]
+  },
+  {
+    "thread_id": "slack-010",
+    "channel": "engineering",
+    "topic": "API Versioning Strategy",
+    "messages": [
+      {"ts": "1710900000.001", "user": "James Foster", "text": "We're about to ship breaking changes for v2. We need an API versioning strategy. Current API has 200+ enterprise customers on it."},
+      {"ts": "1710900060.002", "user": "Mike Rodriguez", "text": "Options: (A) URL versioning (/v1/, /v2/), (B) Header versioning (Accept-Version), (C) GraphQL and let clients query what they want."},
+      {"ts": "1710900120.003", "user": "David Kim", "text": "GraphQL is appealing but it's a massive change. Our team has no GraphQL experience and we'd need to retrain + rewrite all documentation. Not realistic for Q2."},
+      {"ts": "1710900180.004", "user": "James Foster", "text": "URL versioning is most explicit and widely understood. Stripe, GitHub, Twilio all use it. It's SEO friendly and easy to document."},
+      {"ts": "1710900240.005", "user": "Mike Rodriguez", "text": "DECISION: URL-based versioning (/api/v1/, /api/v2/). Maintain v1 for 12 months after v2 ships, then deprecate with 6 months notice. This gives enterprise customers 18 months total migration window. We looked at GraphQL but the team ramp-up cost is too high right now — revisit in Q4 when we have bandwidth."}
+    ]
+  }
+]
